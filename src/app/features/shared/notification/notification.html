@@ -1,0 +1,50 @@
+<!-- ============================================
+    NOTIFICATIONS - THÈME GLASSMORPHISM NOIR & DORÉ
+    ============================================ -->
+
+<!-- Conteneur des notifications en haut à droite -->
+<div class="notifications-container">
+ <div class="notification success"
+      *ngFor="let notification of notifications; trackBy: trackByNotificationId"
+      [class.exiting]="notification.exiting">
+
+   <div class="notification-indicator"></div>
+
+   <div class="notification-content">
+     <div class="notification-title">{{ notification.title }}</div>
+     <div class="notification-message">{{ notification.message }}</div>
+   </div>
+
+   <button class="notification-close" (click)="closeNotification(notification)">
+     ×
+   </button>
+
+   <!-- Barre de progression pour auto-dismiss -->
+   <div class="notification-progress"
+        *ngIf="notification.autoClose"
+        [style.animation-duration]="notification.duration + 'ms'">
+   </div>
+ </div>
+</div>
+
+<!-- Toast notifications en bas -->
+<div class="toast-container">
+ <div class="toast success"
+      *ngFor="let toast of toasts; trackBy: trackByToastId"
+      [class.exiting]="toast.exiting">
+
+   <div class="toast-indicator"></div>
+
+   <div class="toast-content">
+     <div class="toast-title">{{ toast.title }}</div>
+     <div class="toast-message">{{ toast.message }}</div>
+   </div>
+ </div>
+</div>
+
+<!-- Feedback utilisateur flottant -->
+<div class="user-feedback" *ngIf="showFeedback">
+ <div class="feedback-trigger" (click)="openFeedbackModal()">
+   <span>Vos commentaires</span>
+ </div>
+</div>

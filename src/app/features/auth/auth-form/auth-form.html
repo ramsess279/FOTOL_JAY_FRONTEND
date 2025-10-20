@@ -1,0 +1,81 @@
+<div class="auth-page">
+    <!-- Particules flottantes modernes -->
+    <div class="floating-particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
+    <!-- Logo et titre -->
+    <div class="auth-header">
+      <div class="logo-container">
+        <h1 class="logo-text">FOTOL<span class="logo-accent">JAY</span></h1>
+        <div class="logo-line"></div>
+      </div>
+      <p class="auth-subtitle">Plateforme de confiance pour vendeurs d'occasion</p>
+    </div>
+
+    <!-- Bouton de retour simple -->
+    <div class="back-button-container">
+      <button (click)="goBack()" class="simple-back-button">
+        Retour à l'accueil
+      </button>
+    </div>
+
+    <div class="auth-container">
+     <form (ngSubmit)="onSubmit()" class="auth-form">
+      <div *ngIf="!isLogin" class="form-group">
+        <input
+          type="text"
+          id="username"
+          [(ngModel)]="username"
+          name="username"
+          required
+          class="form-input"
+          placeholder="Nom d'utilisateur"
+        >
+      </div>
+
+      <div class="form-group">
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="email"
+          name="email"
+          required
+          class="form-input"
+          placeholder="Email"
+        >
+      </div>
+
+      <div class="form-group">
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          class="form-input"
+          placeholder="Mot de passe"
+        >
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" [disabled]="isLoading" class="auth-button">
+        {{ isLogin ? 'Se connecter' : 'S\'inscrire' }}
+      </button>
+    </form>
+  </div>
+</div>

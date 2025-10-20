@@ -1,0 +1,71 @@
+<!-- ============================================
+    MODAL - THÈME GLASSMORPHISM NOIR & DORÉ
+    ============================================ -->
+
+<div class="modal-backdrop" *ngIf="isVisible" (click)="onBackdropClick($event)">
+ <div class="modal-container" [class.modal-closing]="isClosing" (click)="$event.stopPropagation()">
+   <!-- En-tête du modal -->
+   <div class="modal-header">
+     <h2 class="modal-title">{{ title || 'Modal Premium' }}</h2>
+     <button class="close-button" (click)="close()" aria-label="Fermer">
+       ×
+     </button>
+   </div>
+
+   <!-- Corps du modal -->
+   <div class="modal-body">
+     <ng-content></ng-content>
+
+     <!-- Contenu par défaut si rien n'est fourni -->
+     <div *ngIf="!title">
+       <div class="glass-section text-center mb-6">
+         <div class="recommendation-header mb-4">
+           <div class="recommendation-indicator">Premium</div>
+           <h3 class="recommendation-title">Expérience Premium</h3>
+         </div>
+
+         <p class="recommendation-text mb-6">
+           Découvrez la puissance de notre interface glassmorphism conçue pour une expérience utilisateur exceptionnelle.
+         </p>
+
+         <div class="form-grid">
+           <div class="form-group">
+             <label class="form-label">Nom complet</label>
+             <input type="text" class="form-input" placeholder="Votre nom">
+           </div>
+
+           <div class="form-group">
+             <label class="form-label">Email premium</label>
+             <input type="email" class="form-input" placeholder="votre@email.com">
+           </div>
+         </div>
+
+         <div class="form-group">
+           <label class="form-label">Message</label>
+           <textarea class="form-textarea" rows="4" placeholder="Votre message..."></textarea>
+         </div>
+
+         <!-- Indicateurs de confiance -->
+         <div class="trust-indicators mx-auto max-w-sm">
+           <div class="trust-badge">
+             <span>Sécurisé SSL</span>
+           </div>
+           <div class="trust-badge">
+             <span>Données protégées</span>
+           </div>
+         </div>
+       </div>
+     </div>
+   </div>
+
+   <!-- Pied du modal -->
+   <div class="modal-footer">
+     <button class="modal-button secondary" (click)="close()">
+       Annuler
+     </button>
+     <button class="modal-button" (click)="confirm()">
+       Confirmer
+     </button>
+   </div>
+ </div>
+</div>

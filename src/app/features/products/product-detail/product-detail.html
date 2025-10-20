@@ -1,0 +1,131 @@
+<!-- ============================================
+    PAGE DÉTAIL PRODUIT - THÈME GLASSMORPHISM NOIR & DORÉ
+    ============================================ -->
+
+<div class="product-detail-page">
+  <!-- Bouton de retour en dehors de la section hero -->
+  <div class="back-button-container">
+    <button (click)="goBack()"
+            class="back-button">
+      <span class="flex items-center gap-2">
+        Retour aux produits
+      </span>
+    </button>
+  </div>
+
+  <div class="product-detail-container">
+
+   <!-- État de chargement -->
+   <div *ngIf="isLoading" class="loading-state">
+     <div class="elegant-loader mx-auto mb-4"></div>
+     <p class="loading-text">Chargement du produit...</p>
+     <p class="loading-subtitle">Veuillez patienter pendant que nous récupérons les détails</p>
+   </div>
+
+   <!-- Message d'erreur -->
+   <div *ngIf="errorMessage"
+        class="glass-card border-red-500/30 bg-red-900/20 mb-6 p-4 text-center">
+     <p class="text-red-400 font-medium">{{ errorMessage }}</p>
+   </div>
+
+   <!-- Contenu du produit -->
+   <div class="product-layout" *ngIf="product && !isLoading">
+     <!-- Section image en pleine largeur -->
+     <div class="product-hero-image">
+       <img [src]="product.photos?.[0]?.url ? 'http://localhost:3000' + product.photos[0].url : 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'"
+            [alt]="product.title"
+            class="hero-product-image"
+            (error)="$event.target.src = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'">
+
+       <!-- Badge VIP -->
+       <div *ngIf="product.isVip" class="hero-vip-badge">
+         PRODUIT VIP
+       </div>
+
+       <!-- Badge disponibilité -->
+       <div class="hero-status-badge"
+            [ngClass]="{
+              'bg-orange-900/20 border-orange-400': product.status === 'VALIDE',
+              'bg-yellow-900/20 border-yellow-400': product.status === 'EN_ATTENTE',
+              'bg-red-900/20 border-red-400': product.status === 'REJETE'
+            }">
+         <span [ngClass]="{
+                'text-orange-400': product.status === 'VALIDE',
+                'text-yellow-400': product.status === 'EN_ATTENTE',
+                'text-red-400': product.status === 'REJETE'
+              }">
+           {{ product.status === 'VALIDE' ? 'Disponible' :
+              product.status === 'EN_ATTENTE' ? 'En Attente' : 'Indisponible' }}
+         </span>
+       </div>
+     </div>
+
+     <!-- Informations du produit -->
+     <div class="product-info-section">
+       <!-- En-tête du produit -->
+       <div class="product-header-card">
+         <h1 class="product-title">{{ product.title }}</h1>
+
+         <div class="product-price-section">
+           <span class="price-value" *ngIf="product.priceCfa">{{ product.priceCfa | number:'1.0':'fr' }} FCFA</span>
+           <span class="price-value" *ngIf="!product.priceCfa">Prix sur demande</span>
+         </div>
+       </div>
+
+       <!-- Description -->
+       <div class="product-description-card">
+         <h3 class="description-title">Description détaillée</h3>
+         <p class="description-text">{{ product.description }}</p>
+       </div>
+
+       <!-- Informations du vendeur -->
+       <div class="seller-card mb-6">
+         <div class="seller-avatar">
+           {{ (product.seller?.displayName || product.seller?.username || product.seller?.email)?.charAt(0)?.toUpperCase() }}
+         </div>
+         <div class="seller-info">
+           <h3>Vendu par un membre premium</h3>
+           <p class="text-text-muted">{{ product.seller?.displayName || product.seller?.username || 'Anonyme' }}</p>
+         </div>
+       </div>
+
+       <!-- Métadonnées simplifiées -->
+       <div class="product-meta-simple mb-6">
+         <div class="meta-item-simple">
+           <span class="meta-label-simple">Publié le {{ product.createdAt | date:'dd/MM/yyyy' }}</span>
+         </div>
+       </div>
+
+       <!-- Actions -->
+       <div class="product-actions">
+         <button class="action-button">
+           Contacter le vendeur
+         </button>
+
+         <button class="action-button secondary">
+           Ajouter aux favoris
+         </button>
+       </div>
+
+       <!-- Actions d'administration -->
+       <div class="product-actions mt-4" *ngIf="isAuthenticated">
+         <button *ngIf="canEdit()"
+                 (click)="editProduct()"
+                 class="action-button edit-button">
+           <span class="btn-icon">✏️</span>
+           <span class="btn-text">Modifier</span>
+         </button>
+
+         <button *ngIf="canDelete()"
+                 (click)="deleteProduct()"
+                 class="action-button delete-button">
+           <span class="btn-icon">🗑️</span>
+           <span class="btn-text">Supprimer</span>
+         </button>
+       </div>
+
+     </div>
+   </div>
+
+ </div>
+</div>

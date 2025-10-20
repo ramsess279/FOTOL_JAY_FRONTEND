@@ -1,0 +1,181 @@
+<nav class="glass-navbar">
+  <div class="container-glass">
+    <div class="flex justify-between items-center py-4">
+      <!-- Logo avec effet doré -->
+      <div class="flex items-center space-x-3">
+        <h1 class="text-3xl font-display">
+          <a routerLink="/" class="text-gradient hover:scale-105 transition-transform duration-300">
+            FOTOL JAY
+          </a>
+        </h1>
+        <div class="w-2 h-8 bg-gradient-to-b from-primary-gold to-tertiary-gold rounded-full animate-pulse"></div>
+      </div>
+
+      <!-- Navigation Desktop -->
+      <div class="hidden md:flex items-center space-x-8">
+        <!-- Navigation pour utilisateurs non connectés -->
+        <ng-container *ngIf="!isAuthenticated">
+          <a routerLink="/"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">Accueil</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <a routerLink="/products"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">Nos Produits</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <a href="#about"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">À Propos</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <a href="#testimonials"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">Témoignages</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <a routerLink="/login"
+             class="glass-button text-sm px-6 py-2.5 font-medium">
+            Connexion
+          </a>
+        </ng-container>
+
+        <!-- Navigation pour vendeurs connectés -->
+        <ng-container *ngIf="isAuthenticated && hasRole('VENDEUR')">
+          <a routerLink="/seller-dashboard"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">Mes Statistiques</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <a routerLink="/products/seller/{{ currentUser?.id }}"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">Mes Produits</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <a routerLink="/seller-notifications"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">Notifications</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <a routerLink="/products/new"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">Nouveau Produit</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <div class="flex items-center space-x-4">
+            <div class="glass-card px-3 py-1.5">
+              <span class="text-sm text-gold font-medium">
+                {{ currentUser?.displayName || currentUser?.username || currentUser?.email }}
+              </span>
+              <span class="text-xs text-text-muted block capitalize">{{ currentUser?.role }}</span>
+            </div>
+
+            <button
+              (click)="logout()"
+              class="glass-button text-sm px-4 py-2 text-red-400 hover:bg-red-900/30"
+              style="background: rgba(139, 0, 0, 0.2); border-color: #dc2626;">
+              Déconnexion
+            </button>
+          </div>
+        </ng-container>
+
+        <!-- Navigation pour administrateurs connectés -->
+        <ng-container *ngIf="isAuthenticated && hasRole('ADMIN')">
+          <a routerLink="/admin"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">Tableau de Bord</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <a routerLink="/products"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">Produits</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <a routerLink="/products/new"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">Nouveau Produit</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <div class="flex items-center space-x-4">
+            <div class="glass-card px-3 py-1.5">
+              <span class="text-sm text-gold font-medium">
+                {{ currentUser?.displayName || currentUser?.username || currentUser?.email }}
+              </span>
+              <span class="text-xs text-text-muted block capitalize">{{ currentUser?.role }}</span>
+            </div>
+
+            <button
+              (click)="logout()"
+              class="glass-button text-sm px-4 py-2 text-red-400 hover:bg-red-900/30"
+              style="background: rgba(139, 0, 0, 0.2); border-color: #dc2626;">
+              🚪 Déconnexion
+            </button>
+          </div>
+        </ng-container>
+
+        <!-- Navigation pour modérateurs connectés -->
+        <ng-container *ngIf="isAuthenticated && hasRole('MODERATEUR')">
+          <a routerLink="/"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">Accueil</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <a routerLink="/products"
+             class="relative font-body text-text-secondary hover:text-primary-gold transition-all duration-300 group">
+            <span class="relative z-10">Modération</span>
+            <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-gold to-secondary-gold group-hover:w-full transition-all duration-300"></div>
+          </a>
+
+          <div class="flex items-center space-x-4">
+            <div class="glass-card px-3 py-1.5">
+              <span class="text-sm text-gold font-medium">
+                {{ currentUser?.displayName || currentUser?.username || currentUser?.email }}
+              </span>
+              <span class="text-xs text-text-muted block capitalize">{{ currentUser?.role }}</span>
+            </div>
+
+            <button
+              (click)="logout()"
+              class="glass-button text-sm px-4 py-2 text-red-400 hover:bg-red-900/30"
+              style="background: rgba(139, 0, 0, 0.2); border-color: #dc2626;">
+              Déconnexion
+            </button>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div class="md:hidden flex items-center space-x-2">
+        <!-- Theme Toggle Mobile -->
+        <button class="theme-toggle glass-card p-2 border-gold"
+                (click)="toggleTheme()"
+                aria-label="Changer de thème">
+          <div class="theme-indicator w-4 h-4 bg-primary-gold rounded-full flex items-center justify-center">
+            <span class="text-primary-black text-xs">{{ isDarkMode ? 'Jour' : 'Nuit' }}</span>
+          </div>
+        </button>
+
+        <button class="mobile-menu-button">
+          <div class="space-y-1">
+            <div class="w-5 h-0.5 bg-primary-gold"></div>
+            <div class="w-5 h-0.5 bg-primary-gold"></div>
+            <div class="w-5 h-0.5 bg-primary-gold"></div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

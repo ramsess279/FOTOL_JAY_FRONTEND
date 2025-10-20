@@ -1,0 +1,83 @@
+<!-- ============================================
+    PAGE LISTE PRODUITS - THÈME PRODUIT-CENTRÉ
+    ============================================ -->
+
+<div class="product-list-page">
+  <!-- Hero Section minimaliste -->
+  <div class="page-hero">
+    <div class="container-glass">
+      <div class="hero-content">
+        <!-- Navigation ultra-minimaliste -->
+        <div class="minimal-nav">
+          <input type="text"
+                 class="search-input-simple"
+                 [(ngModel)]="searchQuery"
+                 (input)="onSearchChange($event)"
+                 placeholder="Rechercher un produit...">
+
+          <select class="category-select-simple" [(ngModel)]="selectedCategory" (change)="selectCategory(selectedCategory)">
+            <option value="all">Toutes</option>
+            <option value="electronics">Électronique</option>
+            <option value="fashion">Mode</option>
+            <option value="home">Maison</option>
+            <option value="vehicles">Auto</option>
+            <option value="books">Livres</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ <!-- Section principale -->
+ <div class="products-container">
+   <!-- Messages d'erreur -->
+   <div *ngIf="errorMessage"
+        class="glass-card border-red-500/30 bg-red-900/20 mb-6 p-4 text-center">
+     <p class="text-red-400 font-medium">{{ errorMessage }}</p>
+   </div>
+
+   <!-- État de chargement -->
+   <div *ngIf="isLoading" class="loading-state">
+     <div class="elegant-loader mx-auto mb-4"></div>
+     <p class="loading-text">Chargement des produits premium...</p>
+     <p class="loading-subtitle">Veuillez patienter pendant que nous récupérons les meilleurs produits</p>
+   </div>
+
+   <!-- État vide -->
+   <div *ngIf="!isLoading && filteredProducts.length === 0" class="empty-state">
+     <p class="empty-title">Aucun produit trouvé</p>
+     <p class="empty-message">
+       Aucun produit ne correspond à vos critères de recherche. Essayez de changer de catégorie ou de filtre.
+     </p>
+     <button *ngIf="isAuthenticated"
+             (click)="createProduct()"
+             class="glass-button mt-4 px-6 py-3">
+       Publier un produit dans cette catégorie
+     </button>
+   </div>
+
+   <!-- Grille des produits filtrés -->
+   <div class="products-grid" *ngIf="!isLoading && filteredProducts.length > 0">
+     <div *ngFor="let product of filteredProducts; trackBy: trackByProductId">
+       <!-- Utilisation du composant product-card existant -->
+       <app-product-card [product]="product"></app-product-card>
+     </div>
+   </div>
+
+   <!-- Pagination minimaliste -->
+   <div class="pagination-simple" *ngIf="!isLoading && filteredProducts.length > 0">
+     <button class="pagination-btn disabled" disabled>
+       ‹ Précédent
+     </button>
+
+     <div class="pagination-info-simple">
+       <span class="pagination-text">Page 1 sur 5</span>
+       <span class="pagination-count">{{ filteredProducts.length }} produits</span>
+     </div>
+
+     <button class="pagination-btn">
+       Suivant ›
+     </button>
+   </div>
+ </div>
+</div>

@@ -1,0 +1,183 @@
+<div class="admin-dashboard">
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">
+      Tableau de bord administrateur
+    </h1>
+    <div class="header-decoration"></div>
+  </div>
+
+  <div *ngIf="errorMessage" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Tabs -->
+  <div class="mb-6">
+    <div class="border-b border-gray-200">
+      <nav class="-mb-px flex space-x-8">
+        <button
+          (click)="setActiveTab('pending')"
+          [class.border-blue-500]="activeTab === 'pending'"
+          [class.text-blue-600]="activeTab === 'pending'"
+          class="whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+        >
+          En attente ({{ pendingCount }})
+        </button>
+        <button
+          (click)="setActiveTab('all')"
+          [class.border-blue-500]="activeTab === 'all'"
+          [class.text-blue-600]="activeTab === 'all'"
+          class="whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+        >
+          Tous les produits ({{ products.length }})
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="text-center py-8">
+    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+    <p class="mt-4 text-gray-600">Chargement des produits...</p>
+  </div>
+
+  <div *ngIf="!isLoading && filteredProducts.length === 0" class="text-center py-8">
+    <p class="text-gray-600">
+      {{ activeTab === 'pending' ? 'Aucun produit en attente de modération.' : 'Aucun produit trouvé.' }}
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6" *ngIf="!isLoading && paginatedProducts.length > 0">
+    <div *ngFor="let product of paginatedProducts" class="bg-white rounded-lg shadow-md overflow-hidden">
+      <div class="md:flex">
+        <!-- Image -->
+        <div class="image-section">
+          <div class="image-container">
+            <img
+              *ngIf="product.photos && product.photos.length > 0"
+              [src]="'http://localhost:3000' + product.photos[0].url"
+              [alt]="product.title"
+              class="product-image"
+            >
+            <div *ngIf="!product.photos || product.photos.length === 0" class="no-image">
+              <span class="no-image-text">Pas d'image</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="md:w-3/4 p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="text-xl font-semibold text-gray-800 mb-2">{{ product.title }}</h3>
+              <p class="text-gray-600 mb-2">{{ product.description }}</p>
+              <div class="flex items-center space-x-4 text-sm text-gray-500">
+                <span>Prix: {{ product.priceCfa ? (product.priceCfa | number) + ' CFA' : 'Non spécifié' }}</span>
+                <span>Vendeur: {{ product.seller.displayName || product.seller.username || product.seller.email }}</span>
+                <span>{{ product.views }} vues</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-end space-y-2">
+              <span
+                class="px-3 py-1 rounded-full text-sm font-semibold"
+                [class]="product.status === 'VALIDE' ? 'bg-green-100 text-green-800' :
+                           product.status === 'REJETE' ? 'bg-red-100 text-red-800' :
+                           product.status === 'SUPPRIME' ? 'bg-gray-100 text-gray-800' :
+                           'bg-yellow-100 text-yellow-800'"
+              >
+                {{ product.status }}
+              </span>
+              <span *ngIf="product.isVip" class="bg-yellow-500 text-white px-2 py-1 rounded text-xs">VIP</span>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="product-actions">
+            <button
+              (click)="editProduct(product)"
+              class="action-btn edit-btn"
+              title="Modifier ce produit"
+            >
+              Modifier
+            </button>
+
+            <button
+              *ngIf="product.status === 'EN_ATTENTE'"
+              (click)="approveProduct(product)"
+              class="action-btn approve-btn"
+              title="Approuver ce produit"
+            >
+              Approuver
+            </button>
+
+            <button
+              *ngIf="product.status === 'EN_ATTENTE'"
+              (click)="rejectProduct(product)"
+              class="action-btn reject-btn"
+              title="Rejeter ce produit"
+            >
+              Rejeter
+            </button>
+
+            <button
+              (click)="setVip(product)"
+              [class]="product.isVip ? 'action-btn vip-btn remove-vip' : 'action-btn vip-btn'"
+              title="Marquer/Retirer le statut VIP"
+            >
+              {{ product.isVip ? 'Retirer VIP' : 'Marquer VIP' }}
+            </button>
+
+            <button
+              (click)="deleteProduct(product)"
+              class="action-btn delete-btn"
+              title="Supprimer définitivement"
+            >
+              Supprimer
+            </button>
+          </div>
+        </div>
+  
+        <!-- Pagination -->
+        <div *ngIf="!isLoading && filteredProducts.length > itemsPerPage" class="pagination-container">
+          <div class="pagination-info">
+            Page {{ currentPage }} sur {{ totalPages }}
+            ({{ paginatedProducts.length }} produits affichés)
+          </div>
+  
+          <div class="pagination-controls">
+            <button
+              (click)="previousPage()"
+              [disabled]="currentPage <= 1"
+              class="pagination-btn prev-next"
+              title="Page précédente">
+              ← Précédent
+            </button>
+  
+            <div class="pagination-pages">
+              <button
+                *ngFor="let page of getPagesArray()"
+                (click)="goToPage(page)"
+                [class.active]="page === currentPage"
+                [class]="page === currentPage ? 'pagination-btn active' : 'pagination-btn'"
+                title="Aller à la page {{ page }}">
+                {{ page }}
+              </button>
+            </div>
+  
+            <button
+              (click)="nextPage()"
+              [disabled]="currentPage >= totalPages"
+              class="pagination-btn prev-next"
+              title="Page suivante">
+              Suivant →
+            </button>
+          </div>
+        </div>
+  
+        <!-- Info simple si une seule page -->
+        <div *ngIf="!isLoading && filteredProducts.length > 0 && filteredProducts.length <= itemsPerPage" class="pagination-info-simple">
+          {{ filteredProducts.length }} produit{{ filteredProducts.length > 1 ? 's' : '' }} trouvé{{ filteredProducts.length > 1 ? 's' : '' }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

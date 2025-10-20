@@ -1,0 +1,29 @@
+<!-- ============================================
+     NOTIFICATIONS VENDEUR
+     ============================================ -->
+
+<div class="seller-notifications">
+  <!-- En-tête -->
+  <div class="page-header">
+    <h1 class="page-title">Mes Notifications</h1>
+    <p class="page-subtitle">Restez informé de l'activité de vos produits</p>
+  </div>
+
+  <!-- Navigation supprimée -->
+
+  <!-- Liste des notifications -->
+  <div class="notifications-container">
+    <div class="notifications-list">
+      <div class="notification-item" *ngFor="let notification of notifications">
+        <div class="notification-content">
+          <div class="notification-title">{{ notification.title }}</div>
+          <div class="notification-message">{{ notification.message }}</div>
+          <div class="notification-date">{{ notification.date | date:'dd/MM/yyyy HH:mm' }}</div>
+        </div>
+      </div>
+      <div class="no-notifications" *ngIf="notifications.length === 0">
+        <p>Aucune notification pour le moment</p>
+      </div>
+    </div>
+  </div>
+</div>

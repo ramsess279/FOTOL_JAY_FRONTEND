@@ -1,0 +1,57 @@
+<!-- ============================================
+     DASHBOARD VENDEUR - STATISTIQUES UNIQUEMENT
+     ============================================ -->
+
+<div class="seller-dashboard">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">Mes Statistiques</h1>
+    <p class="dashboard-subtitle">Suivez vos performances de vente</p>
+  </div>
+
+  <!-- Contenu : seulement les statistiques -->
+  <div class="stats-grid">
+    <!-- Produits totaux -->
+    <div class="stat-card">
+      <div class="stat-number">{{ stats.totalProducts }}</div>
+      <div class="stat-label">Produits Totaux</div>
+      <div class="stat-description">Tous vos produits créés</div>
+    </div>
+
+    <!-- Produits actifs -->
+    <div class="stat-card">
+      <div class="stat-number">{{ stats.activeProducts }}</div>
+      <div class="stat-label">Produits Actifs</div>
+      <div class="stat-description">En attente de validation</div>
+    </div>
+
+    <!-- Produits vendus -->
+    <div class="stat-card">
+      <div class="stat-number">{{ stats.soldProducts }}</div>
+      <div class="stat-label">Produits Vendus</div>
+      <div class="stat-description">Transactions terminées</div>
+    </div>
+
+    <!-- Produits supprimés -->
+    <div class="stat-card">
+      <div class="stat-number">{{ stats.deletedProducts }}</div>
+      <div class="stat-label">Produits Supprimés</div>
+      <div class="stat-description">Retirés de la plateforme</div>
+    </div>
+
+    <!-- Revenus totaux -->
+    <div class="stat-card">
+      <div class="stat-number">{{ stats.totalRevenue | currency:'XOF':'symbol':'1.0-0' }}</div>
+      <div class="stat-label">Revenus Totaux</div>
+      <div class="stat-description">Chiffre d'affaires réalisé</div>
+    </div>
+
+    <!-- Vues totales -->
+    <div class="stat-card">
+      <div class="stat-number">{{ stats.totalViews }}</div>
+      <div class="stat-label">Vues Totales</div>
+      <div class="stat-description">Intérêt des acheteurs</div>
+    </div>
+  </div>
+
+</div>

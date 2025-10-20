@@ -1,0 +1,104 @@
+<div class="container">
+  <h1>Ajouter un produit</h1>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div class="product-form-container">
+    <!-- Camera Section -->
+    <div class="camera-section">
+      <h2>Prendre une photo</h2>
+
+      <div *ngIf="!capturedImage" class="video-container">
+        <video
+          #videoElement
+          autoplay
+          playsinline
+          class="video-stream"
+        ></video>
+        <button
+          (click)="capturePhoto()"
+          class="capture-button"
+        >
+          Prendre
+        </button>
+      </div>
+
+      <div *ngIf="capturedImage" class="preview-container">
+        <img
+          [src]="capturedImage"
+          alt="Photo prise"
+          class="preview-image"
+        >
+        <button
+          (click)="retakePhoto()"
+          class="retake-button"
+        >
+          Retirer
+        </button>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <form (ngSubmit)="createProduct()" class="product-form">
+      <div class="form-group">
+        <label for="title" class="form-label">Titre *</label>
+        <input
+          type="text"
+          id="title"
+          [(ngModel)]="title"
+          name="title"
+          required
+          class="form-input"
+          placeholder="Titre du produit"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="description" class="form-label">Description *</label>
+        <textarea
+          id="description"
+          [(ngModel)]="description"
+          name="description"
+          required
+          rows="4"
+          class="form-textarea"
+          placeholder="Description détaillée du produit"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="price" class="form-label">Prix (CFA)</label>
+        <input
+          type="number"
+          id="price"
+          [(ngModel)]="priceCfa"
+          name="price"
+          min="0"
+          class="form-number"
+          placeholder="Prix en francs CFA"
+        >
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          (click)="cancel()"
+          class="cancel-button"
+        >
+          Annuler
+        </button>
+
+        <button
+          type="submit"
+          [disabled]="isLoading || !capturedImage || !title.trim() || !description.trim()"
+          class="submit-button"
+        >
+          <span *ngIf="isLoading" class="spinner"></span>
+          {{ isLoading ? 'Création...' : 'Créer le produit' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

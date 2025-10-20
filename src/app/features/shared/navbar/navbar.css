@@ -1,0 +1,241 @@
+/* ============================================
+   NAVBAR - DESIGN GLASSMORPHISM NOIR & DORÉ
+   ============================================ */
+
+nav {
+   position: fixed;
+   top: 0;
+   left: 0;
+   right: 0;
+   z-index: 1000;
+   background: rgba(0, 0, 0, 0.1);
+   backdrop-filter: blur(10px);
+   border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+   animation: slideUp 0.8s ease-out;
+ }
+
+/* Animation d'entrée */
+@keyframes slideUp {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Logo avec effet de brillance */
+.navbar-logo {
+   position: relative;
+   overflow: hidden;
+   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+ }
+
+.navbar-logo::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+  transform: rotate(45deg);
+  animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+  100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+}
+
+/* Effet de survol sur les liens */
+.nav-link {
+   position: relative;
+   padding: 8px 0;
+   transition: all 0.3s ease;
+   color: rgba(255, 255, 255, 0.9);
+   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+ }
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-gold), var(--secondary-gold));
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  transform: translateY(-1px);
+}
+
+/* Menu utilisateur avec glassmorphism */
+.user-menu {
+   background: rgba(255, 255, 255, 0.1);
+   backdrop-filter: blur(20px);
+   border: 1px solid rgba(255, 215, 0, 0.2);
+   border-radius: 12px;
+   padding: 8px 16px;
+   transition: all 0.3s ease;
+   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+ }
+
+.user-menu:hover {
+  background: rgba(255, 215, 0, 0.1);
+  border-color: rgba(255, 215, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Indicateur de rôle */
+.role-badge {
+  background: linear-gradient(135deg, var(--primary-gold), var(--tertiary-gold));
+  color: var(--primary-black);
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Boutons d'action */
+.nav-button {
+  background: linear-gradient(135deg, var(--primary-gold) 0%, var(--tertiary-gold) 100%);
+  color: var(--primary-black);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.nav-button:hover::before {
+  left: 100%;
+}
+
+.nav-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+}
+
+/* Menu mobile */
+.mobile-menu-button {
+   background: rgba(255, 255, 255, 0.1);
+   backdrop-filter: blur(20px);
+   border: 1px solid rgba(255, 215, 0, 0.2);
+   border-radius: 8px;
+   padding: 8px;
+   transition: all 0.3s ease;
+   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+ }
+
+.mobile-menu-button:hover {
+  background: rgba(255, 215, 0, 0.1);
+  border-color: rgba(255, 215, 0, 0.4);
+}
+
+/* ============================================
+  THEME TOGGLE - MODE CLAIR/SOMBRE
+  ============================================ */
+
+.theme-toggle {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  /* Temporairement caché selon la demande */
+  display: none;
+}
+
+.theme-toggle:hover {
+ transform: scale(1.1);
+ background: rgba(255, 215, 0, 0.1);
+ border-color: rgba(255, 215, 0, 0.4);
+}
+
+.theme-indicator {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.theme-toggle:hover .theme-indicator {
+  transform: rotate(180deg);
+}
+
+/* Animation de rotation pour le changement de thème */
+@keyframes themeRotate {
+ 0% {
+   transform: rotate(0deg) scale(1);
+ }
+ 50% {
+   transform: rotate(180deg) scale(1.1);
+ }
+ 100% {
+   transform: rotate(360deg) scale(1);
+ }
+}
+
+.theme-indicator.changing {
+  animation: themeRotate 0.6s ease-in-out;
+}
+
+/* Animation du hamburger */
+.hamburger-line {
+   width: 20px;
+   height: 2px;
+   background: #ffd700;
+   margin: 3px 0;
+   transition: all 0.3s ease;
+   border-radius: 1px;
+   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+ }
+
+/* Responsive */
+@media (max-width: 768px) {
+   .navbar-container {
+     padding: 0 16px;
+   }
+
+   .navbar-logo {
+     font-size: 1.5rem;
+   }
+
+   .nav-link {
+     padding: 12px 0;
+     color: rgba(255, 255, 255, 0.95);
+   }
+
+   .user-menu {
+     margin: 8px 0;
+   }
+
+   nav {
+     background: rgba(0, 0, 0, 0.2);
+   }
+ }
